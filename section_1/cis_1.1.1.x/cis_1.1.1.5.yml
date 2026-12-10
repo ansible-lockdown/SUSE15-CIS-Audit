@@ -17,9 +17,9 @@ command:
   blacklist_jffs2:
     title: 1.1.1.5 | Ensure jffs2 kernel module is not available | blacklist
     exit-status: 0
-    exec: grep jffs2 /etc/modprobe.d/*.conf
+    exec: modprobe --showconfig | grep -P -- '^blacklist\h+jffs2$'
     stdout:
-      - '/blacklist jffs2/'
+      - '/^blacklist\s+jffs2$/'
     meta:
       server: 1
       workstation: 1

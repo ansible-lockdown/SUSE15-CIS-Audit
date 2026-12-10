@@ -3,19 +3,19 @@
 {{ if .Vars.suse15cis_gui }}
     {{ if .Vars.suse15cis_level_1 }}
       {{ if .Vars.suse15cis_rule_1_8_5 }}
-file:
+command:
   00-screensaver_lock:
     title: 1.8.5 | Ensure GDM screen locks cannot be overridden
-    path: /etc/dconf/db/{{ .Vars.suse15cis_dconf_db_name }}.d/locks/00-screensaver_lock
-    exists: true
-    contents:
-    - '^\/org\/gnome\/desktop\/session\/idle-delay/'
-    - '^/\/org\/gnome\/desktop\/screensaver\/lock-delay/'
+    exec: grep -Prhs -- '^\h*/org/gnome/desktop/(session/idle-delay|screensaver/lock-delay)\h*$' /etc/dconf/db/{{ .Vars.suse15cis_dconf_db_name }}.d/locks/
+    exit-status: 0
+    stdout:
+    - '/^\s*\/org\/gnome\/desktop\/session\/idle-delay\s*$/'
+    - '/^\s*\/org\/gnome\/desktop\/screensaver\/lock-delay\s*$/'
     meta:
       server: 1
       workstation: 1
       CIS_ID:
       - 1.8.5
-       {{ end }}
+      {{ end }}
     {{ end }}
 {{ end }}

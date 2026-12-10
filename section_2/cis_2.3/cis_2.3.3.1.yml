@@ -38,6 +38,7 @@ file:
     exists: true
     contents:
     - '/^OPTIONS=".*-u chrony/'
+    - '!/^\s*OPTIONS=.*-u\s+root\b/'
     meta:
       server: 1
       workstation: 1

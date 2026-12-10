@@ -9,11 +9,11 @@ command:
     exit-status:
       or:
       - 0
+      - 1
       - 2
-    exec: "grep -rs aide /etc/cron.* /etc/crontab /var/spool/cron/*"
+    exec: grep -rhs aide /etc/cron.d /etc/cron.daily /etc/cron.weekly /etc/cron.monthly /etc/cron.hourly /etc/crontab /var/spool/cron/
     stdout:
-    - '!/^#/'
-    {{ end }}
+    - '/^\s*[^#\s].*\baide\b/'
     meta:
       server: 1
       workstation: 1
@@ -21,14 +21,12 @@ command:
       - 6.1.2
       NIST800-53R5:
       - AU-2
-# Can be enabled if using timer and service files
-service:
+    {{ end }}
     {{ if eq .Vars.suse15cis_aide_scan "timer" }}
+service:
   aidecheck:
     title: 6.1.2 | Ensure filesystem integrity is regularly checked
     enabled: true
-    running: true
-    skip: false
     meta:
       server: 1
       workstation: 1
@@ -40,7 +38,6 @@ service:
     title: 6.1.2 | Ensure filesystem integrity is regularly checked
     enabled: true
     running: true
-    skip: false
     meta:
       server: 1
       workstation: 1

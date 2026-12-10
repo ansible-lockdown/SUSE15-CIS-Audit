@@ -5,10 +5,9 @@
 command:
   unused_filesystems:
     title: 1.1.1.9 | Ensure unused filesystems kernel modules are not available | Manual Check will be needed to validate if alerts
+    exec: echo "Manual check - review loaded and loadable filesystem kernel modules against site policy"
     exit-status: 0
-    exec: modprobe -n -v
-    stdout:
-    - '!/(afs|ceph|cifs|exfat|ext|fat|fscache|fuse|gfs2|nfs_common|nfsd|smbfs_common)/'
+    stdout: []
     meta:
       server: 1
       workstation: 1

@@ -1,11 +1,11 @@
 ---
 
 {{ if .Vars.suse15cis_level_1 }}
-  {{ if .Vars.suse15cis_is_mail_server }}
-    {{ if .Vars.suse15cis_rule_2_1_22 }}
+  {{ if .Vars.suse15cis_rule_2_1_22 }}
 command:
   mta_listening_port25:
     title: 2.1.22 | Ensure mail transfer agents are configured for local-only mode
+    skip: {{ .Vars.suse15cis_is_mail_server }}
     exit-status: 1
     exec: 'ss -lntu | grep -E ":25\s" | grep -E -v "\s(127.0.0.1|\[?::1\]?):25\s"'
     stdout: ['!/./']
@@ -16,14 +16,18 @@ command:
       - 2.1.22
       NIST800-53R5:
       - CM-7
-file:
-  /etc/postfix/main.conf:
-    title: 2.1.22 | Ensure mail transfer agents are configured for local-only mode
-    exists: true
-    contents:
-    - '/^inet_interfaces\s*=\s*loopback-only/'
-    - '!/^inet_interfaces\s*=\s*all/'
-    - '!/^(?i)inet_interfaces\s*=\s*ipv4/'
+  mta_postfix_inet_interfaces:
+    title: 2.1.22 | Ensure mail transfer agents are configured for local-only mode | postfix inet_interfaces
+    skip: {{ .Vars.suse15cis_is_mail_server }}
+    exec: |
+      if [ -f /etc/postfix/main.cf ]; then
+        grep -Ph -- '^\h*inet_interfaces\h*=' /etc/postfix/main.cf | tail -n 1 | awk -F= '{ gsub(/[[:space:]]/, "", $2); print $2 }'
+      else
+        echo "postfix_not_installed"
+      fi
+    exit-status: 0
+    stdout:
+    - '/^(loopback-only|postfix_not_installed)$/'
     meta:
       server: 1
       workstation: 1
@@ -31,6 +35,5 @@ file:
       - 2.1.22
       NIST800-53R5:
       - CM-7
-    {{ end }}
   {{ end }}
 {{ end }}

@@ -5,10 +5,10 @@
 command:
   audit_logfile_owner:
     title: 6.3.4.3 | Ensure audit log files owner is configured
-    exec: for file in `grep ^log_file /etc/audit/auditd.conf | awk '{ print $NF }'`; do stat -Lc "%n_%U" $file; done
+    exec: l_dir="$(dirname "$(awk -F= '/^[[:space:]]*log_file[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2}' /etc/audit/auditd.conf)")"; find "$l_dir" -maxdepth 1 -type f ! -user root -printf '%p %u\n'
     exit-status: 0
     stdout:
-    - '/.*_root$/'
+    - '!/./'
     meta:
       server: 2
       workstation: 2

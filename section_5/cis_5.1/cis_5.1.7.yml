@@ -5,7 +5,7 @@
 file:
   sshd_access_limited:
     title: 5.1.7 | Ensure sshd access is configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.suse15cis_sshd_config_file }}
     exists: true
     contents:
     {{ if .Vars.suse15cis_sshd_allow_users }}

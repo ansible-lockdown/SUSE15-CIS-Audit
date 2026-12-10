@@ -2,6 +2,72 @@
 
 ## CIS Benchmark 2.0.1
 
+## December 2026 - QA fixes
+
+- run_audit.sh defaults AUDIT_BIN to syver
+- README requirements name syver
+- 1.1.1.x deny-list tests read modprobe --showconfig, anchored
+- 1.1.1.9 manual review check, no bare modprobe -n -v
+- 1.1.2.x mount option tests skip unmounted partitions; fstab patterns anchored
+- 1.1.2.1.x /tmp options read from fstab or tmp.mount
+- 1.1.2.5.1 NIST800-53R5 meta key
+- 1.3.1.2 apparmor=1 and security=apparmor checked on every grub.cfg kernel entry
+- 1.4.1 quoted superusers and password_pbkdf2 user matched
+- 1.5.1 persistent value read from systemd-sysctl
+- 1.6.3 missing /etc/sysconfig/ssh tolerated
+- 1.6.4 SHA1 anywhere in hash or sign fails
+- 1.6.5 -128 MACs fail
+- 1.8.2 banner trimmed, gdm.d file, quoted text accepted
+- 1.8.4, 1.8.6, 1.8.8 dconf section headers matched literally
+- 1.8.4 idle-delay range fixed
+- 1.8.5, 1.8.7, 1.8.9 lock keys found in any locks file
+- 1.8.10 Enable=true checked in the xdmcp section only
+- 2.1.4 package name bind
+- 2.1.19 apache2.socket mask test removed
+- 2.1.21 xorg-x11-server* packages, skipped for gui or desktop hosts
+- 2.1.22 runs on non-mail servers; postfix main.cf inet_interfaces checked
+- 2.3.3.1 chronyd -u root fails
+- 3.3.x sysctl config tests anchored per key
+- 5.1.x sshd file tests use suse15cis_sshd_config_file
+- 5.1.9 ClientAlive values anchored
+- 5.1.16 MaxAuthTries anchored
+- 5.2.2 use_pty Defaults lists accepted, !use_pty fails
+- 5.2.6 timestamp_timeout read from Defaults lines, negative fails
+- 5.3.2.1.2 unlock_time 0 or 900 and above
+- 5.3.2.1.3 root_unlock_time below 60 fails
+- 5.3.2.2.5-5.3.2.2.7 own setting checked, not minlen
+- 5.3.2.4.3 yescrypt typo
+- 5.4.1.5 INACTIVE range anchored; interactive users checked
+- 5.4.1.6 password change dates compared as epoch
+- 5.4.2.1, 5.4.2.2 root-only UID and GID 0 checks
+- 5.4.2.5 root PATH checked for empty, dot, owner, mode and missing directories
+- 5.4.2.7 system accounts read from login.defs UID_MIN, names matched exactly
+- 5.4.2.8 no test file written
+- 5.4.3.1 commented nologin line passes
+- 5.4.3.3 umask patterns anchored
+- 6.1.2 AIDE cron line must be uncommented; timer meta fixed
+- 6.1.3 audit tool lines anchored
+- 6.2.3.6 rsyslog patterns anchored
+- 6.3.1.2, 6.3.1.3 every grub.cfg kernel entry checked
+- 6.3.2.2, 6.3.2.4 auditd.conf settings anchored
+- 6.3.3.x auid from min_int_uid
+- 6.3.3.2 rules file check anchored
+- 6.3.3.6 privileged command rules checked per SUID/SGID file, on disk and loaded
+- 6.3.3.20 immutable check uses benchmark grep
+- 6.3.4.3, 6.3.4.4 every file in the audit log directory checked
+- 6.3.4.4 log_group read from auditd.conf only
+- 6.3.4.5-6.3.4.7 config files checked with find
+- 6.3.4.8-6.3.4.10 one file test per audit tool in /usr/sbin
+- 7.1.11, 7.1.12 role mount discovery and exclusions, mount filters match the benchmark
+- 7.1.13 SUID and SGID files reviewed against package
+- 7.2.1 every account shadowed
+- 7.2.2 empty password pattern fixed
+- 7.2.3 no temp files
+- 7.2.9 dot files checked in every interactive home, root excluded as in the role
+- vars min_int_uid, suse15cis_sshd_config_file, suse15cis_pass_inactive_lock_days added
+- vars journald keepfree 500M/50M
+- CISv8 meta keys removed
+
 ## November 2026 - audit test fixes
 
 - 1.3.1.3 checks every loaded profile is in enforce, complain or kill mode

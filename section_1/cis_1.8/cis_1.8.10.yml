@@ -3,13 +3,18 @@
 {{ if .Vars.suse15cis_gui }}
     {{ if .Vars.suse15cis_level_1 }}
       {{ if .Vars.suse15cis_rule_1_8_10 }}
-file:
-  /etc/gdm/custom.conf:
+command:
+  gdm_xdmcp_disabled:
     title: 1.8.10 | Ensure XDMCP is not enabled
-    path: /etc/gdm/custom.conf
-    exists: true
-    contents:
-    - '!/^Enable\s*=\s*true/'
+    exec: |
+      for l_file in /etc/gdm/custom.conf /etc/gdm/daemon.conf; do
+        [ -f "$l_file" ] && awk '{ l = tolower($0) } l ~ /^[[:space:]]*\[xdmcp\]/ { f = 1; next } l ~ /^[[:space:]]*\[/ { f = 0 } f && l ~ /^[[:space:]]*enable[[:space:]]*=[[:space:]]*true/ { print "FAIL: " FILENAME ": " $0 }' "$l_file"
+      done
+      echo "scan_done"
+    exit-status: 0
+    stdout:
+    - '/^scan_done$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1
