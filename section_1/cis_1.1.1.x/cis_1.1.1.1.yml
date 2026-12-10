@@ -17,9 +17,9 @@ command:
   blacklist_cramfs:
     title: 1.1.1.1 | Ensure cramfs kernel module is not available | blacklist
     exit-status: 0
-    exec: grep cramfs /etc/modprobe.d/*.conf
+    exec: modprobe --showconfig | grep -P -- '^blacklist\h+cramfs$'
     stdout:
-      - '/blacklist cramfs/'
+      - '/^blacklist\s+cramfs$/'
     meta:
       server: 1
       workstation: 1

@@ -3,14 +3,14 @@
 {{ if .Vars.suse15cis_gui }}
     {{ if .Vars.suse15cis_level_1 }}
       {{ if .Vars.suse15cis_rule_1_8_7 }}
-file:
-  00-media-autorun_override:
+command:
+  00-media-automount_override:
     title: 1.8.7 | Ensure GDM disabling automatic mounting of removable media is not overridden
-    path: /etc/dconf/db/{{ .Vars.suse15cis_dconf_db_name }}.d/00-media-autorun
-    exists: true
-    contents:
-    - '^/\/org\/gnome\/desktop\/media-handling\/automount/'
-    - '^/\/org\/gnome\/desktop\/media-handling\/automount-open/'
+    exec: grep -Prhs -- '^\h*/org/gnome/desktop/(media-handling/automount|media-handling/automount-open)\h*$' /etc/dconf/db/{{ .Vars.suse15cis_dconf_db_name }}.d/locks/
+    exit-status: 0
+    stdout:
+    - '/^\s*\/org\/gnome\/desktop\/media-handling\/automount\s*$/'
+    - '/^\s*\/org\/gnome\/desktop\/media-handling\/automount-open\s*$/'
     meta:
       server: 1
       workstation: 2

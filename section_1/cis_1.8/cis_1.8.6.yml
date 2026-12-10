@@ -9,7 +9,7 @@ file:
     path: /etc/dconf/db/{{ .Vars.suse15cis_dconf_db_name }}.d/00-media-automount
     exists: true
     contents:
-    - '/^[org/gnome/desktop/media-handling]/'
+    - '/^\s*\[org\/gnome\/desktop\/media-handling\]/'
     - '/^automount=false/'
     - '/^automount-open=false/'
     - '!/^automount=true/'

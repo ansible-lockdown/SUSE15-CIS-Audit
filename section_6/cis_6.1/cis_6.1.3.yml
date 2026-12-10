@@ -8,12 +8,12 @@ file:
     path: /etc/aide.conf
     exists: true
     contents:
-      - '/sbin/auditctl p+i+n+u+g+s+b+acl+xattrs+sha512'
-      - '/sbin/auditd p+i+n+u+g+s+b+acl+xattrs+sha512'
-      - '/sbin/ausearch p+i+n+u+g+s+b+acl+xattrs+sha512'
-      - '/sbin/aureport p+i+n+u+g+s+b+acl+xattrs+sha512'
-      - '/sbin/autrace p+i+n+u+g+s+b+acl+xattrs+sha512'
-      - '/sbin/augenrules p+i+n+u+g+s+b+acl+xattrs+sha512'
+      - '/^\s*(\/usr)?\/sbin\/auditctl\s+p\+i\+n\+u\+g\+s\+b\+acl\+xattrs\+sha512\s*$/'
+      - '/^\s*(\/usr)?\/sbin\/auditd\s+p\+i\+n\+u\+g\+s\+b\+acl\+xattrs\+sha512\s*$/'
+      - '/^\s*(\/usr)?\/sbin\/ausearch\s+p\+i\+n\+u\+g\+s\+b\+acl\+xattrs\+sha512\s*$/'
+      - '/^\s*(\/usr)?\/sbin\/aureport\s+p\+i\+n\+u\+g\+s\+b\+acl\+xattrs\+sha512\s*$/'
+      - '/^\s*(\/usr)?\/sbin\/autrace\s+p\+i\+n\+u\+g\+s\+b\+acl\+xattrs\+sha512\s*$/'
+      - '/^\s*(\/usr)?\/sbin\/augenrules\s+p\+i\+n\+u\+g\+s\+b\+acl\+xattrs\+sha512\s*$/'
     meta:
       server: 1
       workstation: 1

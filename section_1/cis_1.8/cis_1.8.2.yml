@@ -19,13 +19,13 @@ file:
       - 1.8.2
   01_banner_message:
     title: 1.8.2 | Ensure GDM login banner is configured
-    path: /etc/dconf/db/{{ .Vars.suse15cis_dconf_db_name }}.d/01-banner-message
+    path: /etc/dconf/db/gdm.d/01-banner-message
     exists: true
     contents:
-    - '/\[org/gnome/login-screen\]/'
-    - '/\s*banner-message-enable=true/'
-    - '!/banner-message-enable=false/'
-    - '/banner-message-text={{ .Vars.suse15cis_warning_banner }}/'
+    - '/^\s*\[org\/gnome\/login-screen\]/'
+    - '/^\s*banner-message-enable=true/'
+    - '!/^\s*banner-message-enable=false/'
+    - '/^\s*banner-message-text=["'']?{{ trim .Vars.suse15cis_warning_banner }}/'
     meta:
       server: 1
       workstation: 1
