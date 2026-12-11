@@ -18,6 +18,7 @@ package:
       - CM-7
       {{ end }}
       {{ if .Vars.suse15cis_nis_mask }}
+        {{ if .Discovered.ypserv_installed }}
 file:
   ypserv_service_masked:
     title: 2.1.11 | Ensure nis server services are not in use | masked
@@ -32,6 +33,20 @@ file:
       - 2.1.11
       NIST800-53R5:
       - CM-7
+        {{ else }}
+package:
+  ypserv_service_masked:
+    title: 2.1.11 | Ensure nis server services are not in use | masked, package not installed
+    name: ypserv
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.11
+      NIST800-53R5:
+      - CM-7
+        {{ end }}
       {{ end }}
     {{ end }}
   {{ end }}

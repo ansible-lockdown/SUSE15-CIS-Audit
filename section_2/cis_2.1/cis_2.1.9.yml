@@ -29,6 +29,7 @@ package:
       - CM-7
       {{ end }}
       {{ if .Vars.suse15cis_message_mask }}
+        {{ if or .Discovered.dovecot_installed .Discovered.cyrus_imapd_installed }}
 file:
   dovecot_service_masked:
     title: 2.1.9 | Ensure message access server services are not in use | masked
@@ -69,6 +70,42 @@ file:
       - 2.1.9
       NIST800-53R5:
       - CM-7
+        {{ else }}
+package:
+  dovecot_service_masked:
+    title: 2.1.9 | Ensure message access server services are not in use | masked, package not installed
+    name: dovecot
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.9
+      NIST800-53R5:
+      - CM-7
+  dovecot_socket_masked:
+    title: 2.1.9 | Ensure message access server services are not in use | masked, package not installed
+    name: dovecot
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.9
+      NIST800-53R5:
+      - CM-7
+  cyrus_service_masked:
+    title: 2.1.9 | Ensure message access server services are not in use | masked, package not installed
+    name: cyrus-imapd
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.9
+      NIST800-53R5:
+      - CM-7
+        {{ end }}
       {{ end }}
     {{ end }}
   {{ end }}

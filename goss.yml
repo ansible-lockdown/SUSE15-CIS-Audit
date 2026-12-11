@@ -1,5 +1,78 @@
 ---
 
+discovery:
+  package:
+    # 2.1.x masked-service tests pass with a package check when the package is not installed (nothing to mask)
+    apache2:
+      register: apache2_installed
+      installed: true
+    autofs:
+      register: autofs_installed
+      installed: true
+    avahi:
+      register: avahi_installed
+      installed: true
+    bind:
+      register: bind_installed
+      installed: true
+    cups:
+      register: cups_installed
+      installed: true
+    cyrus-imapd:
+      register: cyrus_imapd_installed
+      installed: true
+    dhcp-server:
+      register: dhcp_server_installed
+      installed: true
+    dnsmasq:
+      register: dnsmasq_installed
+      installed: true
+    dovecot:
+      register: dovecot_installed
+      installed: true
+    net-snmp:
+      register: net_snmp_installed
+      installed: true
+    nfs-kernel-server:
+      register: nfs_kernel_server_installed
+      installed: true
+    nginx:
+      register: nginx_installed
+      installed: true
+    openldap2:
+      register: openldap2_installed
+      installed: true
+    openldap2_5:
+      register: openldap2_5_installed
+      installed: true
+    rpcbind:
+      register: rpcbind_installed
+      installed: true
+    rsync:
+      register: rsync_installed
+      installed: true
+    samba:
+      register: samba_installed
+      installed: true
+    squid:
+      register: squid_installed
+      installed: true
+    telnet-server:
+      register: telnet_server_installed
+      installed: true
+    tftp-server:
+      register: tftp_server_installed
+      installed: true
+    vsftpd:
+      register: vsftpd_installed
+      installed: true
+    xinetd:
+      register: xinetd_installed
+      installed: true
+    ypserv:
+      register: ypserv_installed
+      installed: true
+
 gossfile:
   {{ if .Vars.suse15cis_section1 }}
   section_1/cis_1.1.1.x/*.yml: {}

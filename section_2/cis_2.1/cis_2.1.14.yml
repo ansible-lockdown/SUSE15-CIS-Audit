@@ -19,6 +19,7 @@ package:
       - CM-7
       {{ end }}
       {{ if .Vars.suse15cis_rsync_mask }}
+        {{ if .Discovered.rsync_installed }}
 file:
   rsync_service_masked:
     title: 2.1.14 | Ensure rsync services are not in use | masked
@@ -34,7 +35,7 @@ file:
       NIST800-53R5:
       - CM-6
       - CM-7
-    rsync_socket_masked:
+  rsync_socket_masked:
     title: 2.1.14 | Ensure rsync services are not in use | masked
     path: /etc/systemd/system/rsyncd.socket
     exists: true
@@ -48,6 +49,33 @@ file:
       NIST800-53R5:
       - CM-6
       - CM-7
+        {{ else }}
+package:
+  rsync_service_masked:
+    title: 2.1.14 | Ensure rsync services are not in use | masked, package not installed
+    name: rsync
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.14
+      NIST800-53R5:
+      - CM-6
+      - CM-7
+  rsync_socket_masked:
+    title: 2.1.14 | Ensure rsync services are not in use | masked, package not installed
+    name: rsync
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.14
+      NIST800-53R5:
+      - CM-6
+      - CM-7
+        {{ end }}
       {{ end }}
     {{ end }}
   {{ end }}
