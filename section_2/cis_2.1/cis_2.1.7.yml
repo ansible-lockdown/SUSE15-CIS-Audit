@@ -20,6 +20,7 @@ package:
   {{ end }}
   {{ end }}
   {{ if .Vars.suse15cis_ldap_mask }}
+    {{ if or .Discovered.openldap2_installed .Discovered.openldap2_5_installed }}
 file:
   ldap_service_masked:
     title: 2.1.7 | Ensure ldap server services are not in use | masked
@@ -34,6 +35,20 @@ file:
       - 2.1.7
       NIST800-53R5:
       - CM-7
+    {{ else }}
+package:
+  ldap_service_masked:
+    title: 2.1.7 | Ensure ldap server services are not in use | masked, package not installed
+    name: openldap2
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.7
+      NIST800-53R5:
+      - CM-7
+    {{ end }}
       {{ end }}
     {{ end }}
   {{ end }}

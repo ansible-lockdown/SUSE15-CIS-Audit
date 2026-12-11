@@ -14,5 +14,22 @@ kernel-param:
       - 3.3.1.6
       NIST800-53R5:
       - CM-6
+command:
+  net_ipv4_icmp_ignore_bogus_error_responses_conf:
+    title: 3.3.1.6 | Ensure net.ipv4.icmp_ignore_bogus_error_responses is configured | conf
+    exec: |
+      l_sysctl="$(readlink -e /usr/lib/systemd/systemd-sysctl || readlink -e /lib/systemd/systemd-sysctl)"
+      l_value="$({ "$l_sysctl" --cat-config 2>/dev/null; cat /etc/sysctl.conf 2>/dev/null; } | grep -Pi -- '^\h*-?net(\.|/)ipv4(\.|/)icmp_ignore_bogus_error_responses\h*=' | tail -n 1 | cut -d= -f2 | xargs)"
+      echo "net.ipv4.icmp_ignore_bogus_error_responses=$l_value"
+    exit-status: 0
+    stdout:
+    - '/^net\.ipv4\.icmp_ignore_bogus_error_responses=1$/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 3.3.1.6
+      NIST800-53R5:
+      - CM-6
   {{ end }}
 {{ end }}

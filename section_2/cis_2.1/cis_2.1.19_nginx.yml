@@ -19,6 +19,7 @@ package:
       - CM-7
     {{ end }}
     {{ if .Vars.suse15cis_nginx_mask }}
+      {{ if .Discovered.nginx_installed }}
 file:
   nginx_service_masked:
     title: 2.1.19 | Ensure web server services are not in use | masked
@@ -35,6 +36,22 @@ file:
       - 2.1.19
       NIST800-53R5:
       - CM-7
+      {{ else }}
+package:
+  nginx_service_masked:
+    title: 2.1.19 | Ensure web server services are not in use | masked, package not installed
+    skip: {{ .Vars.suse15cis_nginx_server }}
+    skip-reason: an nginx web server is required, suse15cis_nginx_server is true
+    name: nginx
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.19
+      NIST800-53R5:
+      - CM-7
+      {{ end }}
     {{ end }}
   {{ end }}
 {{ end }}

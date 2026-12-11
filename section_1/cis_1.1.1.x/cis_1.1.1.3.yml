@@ -17,9 +17,9 @@ command:
   blacklist_freevxfs:
     title: 1.1.1.3 | Ensure freevxfs kernel module is not available | blacklist
     exit-status: 0
-    exec: grep freevxfs /etc/modprobe.d/*.conf
+    exec: modprobe --showconfig | grep -P -- '^blacklist\h+freevxfs$'
     stdout:
-      - '/blacklist freevxfs/'
+      - '/^blacklist\s+freevxfs$/'
     meta:
       server: 1
       workstation: 1

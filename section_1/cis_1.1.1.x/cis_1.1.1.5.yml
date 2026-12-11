@@ -17,9 +17,9 @@ command:
   blacklist_hfsplus:
     title: 1.1.1.5 | Ensure hfsplus kernel module is not available | blacklist
     exit-status: 0
-    exec: grep hfsplus /etc/modprobe.d/*.conf
+    exec: modprobe --showconfig | grep -P -- '^blacklist\h+hfsplus$'
     stdout:
-      - '/blacklist hfsplus/'
+      - '/^blacklist\s+hfsplus$/'
     meta:
       server: 1
       workstation: 1
