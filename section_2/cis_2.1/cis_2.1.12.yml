@@ -18,6 +18,7 @@ package:
       - CM-7
       {{ end }}
       {{ if .Vars.suse15cis_print_mask }}
+        {{ if .Discovered.cups_installed }}
 file:
   cups_service_masked:
     title: 2.1.12 | Ensure print server services are not in use | masked
@@ -45,6 +46,31 @@ file:
       - 2.1.12
       NIST800-53R5:
       - CM-7
+        {{ else }}
+package:
+  cups_service_masked:
+    title: 2.1.12 | Ensure print server services are not in use | masked, package not installed
+    name: cups
+    installed: false
+    meta:
+      server: 1
+      workstation: NA
+      CIS_ID:
+      - 2.1.12
+      NIST800-53R5:
+      - CM-7
+  cups_socket_masked:
+    title: 2.1.12 | Ensure print server services are not in use | masked, package not installed
+    name: cups
+    installed: false
+    meta:
+      server: 1
+      workstation: NA
+      CIS_ID:
+      - 2.1.12
+      NIST800-53R5:
+      - CM-7
+        {{ end }}
       {{ end }}
     {{ end }}
   {{ end }}

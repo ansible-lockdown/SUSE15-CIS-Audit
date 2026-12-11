@@ -1,11 +1,12 @@
 ---
 
 {{ if .Vars.suse15cis_level_1 }}
-  {{ if .Vars.run_heavy_tests }}
     {{ if .Vars.suse15cis_rule_1_2_1_2 }}
 command:
   gpg_check_global:
     title: 1.2.1.2 | Ensure gpgcheck is globally activated
+    skip: {{ not .Vars.run_heavy_tests }}
+    skip-reason: heavy tests are off, run_heavy_tests is false
     exit-status: 0
     exec: "if [ `grep -c -E '^\\s*gpgcheck.*0' /etc/zypp/zypp.conf` -ge 1 ]; then echo FAIL; elif [ `grep -c -E '^\\s*gpgcheck.*1' /etc/zypp/zypp.conf` -ge 1 ]; then echo Passed_Check;fi"
     timeout: {{ .Vars.timeout_ms }}
@@ -17,6 +18,8 @@ command:
       NIST800-53R5: SI-2
   gpg_check_repo:
     title: 1.2.1.2 | Ensure gpgcheck is globally activated
+    skip: {{ not .Vars.run_heavy_tests }}
+    skip-reason: heavy tests are off, run_heavy_tests is false
     exit-status: 0
     exec: "if [ `grep -c -E '^\\s*gpgcheck.*0' /etc/zypp/repos.d/*.repo` -ge 1 ]; then echo FAIL; elif [ `grep -c -E '^\\s*gpgcheck.*1' /etc/zypp/repos.d/*.repo` -ge 1 ]; then echo Passed_Check;fi"
     timeout: {{ .Vars.timeout_ms }}
@@ -27,5 +30,4 @@ command:
       - 1.2.1.2
       NIST800-53R5: SI-2
       {{ end }}
-  {{ end }}
 {{ end }}

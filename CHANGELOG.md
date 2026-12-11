@@ -67,6 +67,12 @@
 - vars min_int_uid, suse15cis_sshd_config_file, suse15cis_pass_inactive_lock_days added
 - vars journald keepfree 500M/50M
 - CISv8 meta keys removed
+- syver package discovery added, AUDIT_BIN_MIN_VER 0.16.1
+- 1.2.1.1-1.2.2.1, 7.1.11-7.1.13 run_heavy_tests as visible skip
+- 1.8.2 banner text matched literally
+- 2.1.1-2.1.20 masked services pass when the package is not installed
+- 2.1.14 rsync socket test indentation
+- 6.3.3.1, 6.3.3.3-6.3.3.19 on-disk rule patterns anchored
 
 ## November 2026 - audit test fixes
 

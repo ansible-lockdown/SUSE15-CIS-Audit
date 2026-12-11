@@ -18,6 +18,7 @@ package:
       - SI-4
       {{ end }}
       {{ if .Vars.suse15cis_avahi_mask }}
+        {{ if .Discovered.avahi_installed }}
 file:
   avahi_socket_masked:
     title: 2.1.2 | Ensure avahi daemon services are not in use | masked
@@ -45,6 +46,31 @@ file:
       - 2.1.2
       NIST800-53R5:
       - SI-4
+        {{ else }}
+package:
+  avahi_socket_masked:
+    title: 2.1.2 | Ensure avahi daemon services are not in use | masked, package not installed
+    name: avahi
+    installed: false
+    meta:
+      server: 1
+      workstation: 2
+      CIS_ID:
+      - 2.1.2
+      NIST800-53R5:
+      - SI-4
+  avahi_service_masked:
+    title: 2.1.2 | Ensure avahi daemon services are not in use | masked, package not installed
+    name: avahi
+    installed: false
+    meta:
+      server: 1
+      workstation: 2
+      CIS_ID:
+      - 2.1.2
+      NIST800-53R5:
+      - SI-4
+        {{ end }}
       {{ end }}
     {{ end }}
   {{ end }}

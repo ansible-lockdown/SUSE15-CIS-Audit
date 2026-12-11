@@ -25,7 +25,7 @@ file:
     - '/^\s*\[org\/gnome\/login-screen\]/'
     - '/^\s*banner-message-enable=true/'
     - '!/^\s*banner-message-enable=false/'
-    - '/^\s*banner-message-text=["'']?{{ trim .Vars.suse15cis_warning_banner }}/'
+    - '/^\s*banner-message-text=["'']?{{ regexQuoteMeta (trim .Vars.suse15cis_warning_banner) }}/'
     meta:
       server: 1
       workstation: 1

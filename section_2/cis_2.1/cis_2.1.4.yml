@@ -18,6 +18,7 @@ package:
       - CM-7
       {{ end }}
       {{ if .Vars.suse15cis_dns_mask }}
+        {{ if .Discovered.bind_installed }}
 file:
   dns_service_masked:
     title: 2.1.4 | Ensure dns server services are not in use | masked
@@ -32,6 +33,20 @@ file:
       - 2.1.4
       NIST800-53R5:
       - CM-7
+        {{ else }}
+package:
+  dns_service_masked:
+    title: 2.1.4 | Ensure dns server services are not in use | masked, package not installed
+    name: bind
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.4
+      NIST800-53R5:
+      - CM-7
+        {{ end }}
       {{ end }}
     {{ end }}
   {{ end }}

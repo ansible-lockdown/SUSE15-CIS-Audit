@@ -28,7 +28,7 @@ The listed variable for every control/benchmark can be turned on/off per section
 
 ## Requirements
 
-syver (or goss >= 0.5.0) - syver is the continuation of goss and reads the same goss file format. Syver replaces goss as it is a signed fork that is regularly updated.
+syver >= 0.16.1 - the continuation of goss, reading the same goss file format. Syver replaces goss as it is a signed fork that is regularly updated.
 root privileges
 
 ## Branches
