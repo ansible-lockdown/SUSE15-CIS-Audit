@@ -20,6 +20,7 @@ package:
       - CM-7
     {{ end }}
     {{ if .Vars.suse15cis_samba_mask }}
+      {{ if .Discovered.samba_installed }}
 file:
   samba_service_masked:
     title: 2.1.6 | Ensure samba file server services are not in use | masked
@@ -37,6 +38,23 @@ file:
       NIST800-53R5:
       - CM-6
       - CM-7
+      {{ else }}
+package:
+  samba_service_masked:
+    title: 2.1.6 | Ensure samba file server services are not in use | masked, package not installed
+    skip: {{ .Vars.suse15cis_samba_server }}
+    skip-reason: a samba server is required, suse15cis_samba_server is true
+    name: samba
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.6
+      NIST800-53R5:
+      - CM-6
+      - CM-7
+      {{ end }}
     {{ end }}
   {{ end }}
 {{ end }}

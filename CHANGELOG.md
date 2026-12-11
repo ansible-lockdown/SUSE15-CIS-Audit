@@ -2,6 +2,54 @@
 
 ## CIS Benchmark 3.0.0
 
+## December 2026 - QA fixes
+
+- syver v0.22.0 compatible
+- 1.1.1.1-1.1.1.9 exact blacklist match from modprobe --showconfig
+- 1.1.1.10 manual check
+- 1.1.2.1.2-1.1.2.1.4 skip when /tmp not mounted, tmp.mount or fstab persistent options
+- 1.1.2.x fstab option patterns anchored
+- 1.1.2.5.1 meta key NIST800-53R5
+- 1.2.1.1-1.2.1.3 run_heavy_tests as visible skip
+- 1.3.1.2 every grub.cfg linux entry checked, GRUB_CMDLINE_LINUX anchored
+- 1.4.1 quoted superusers matched
+- 1.5.1-1.5.6 effective sysctl config via systemd-sysctl --cat-config
+- 1.6.3 missing /etc/sysconfig/ssh accepted
+- 1.6.4 SHA1 patterns anchored
+- 2.1.1-2.1.20 masked services pass when the package is not installed
+- 2.1.4 package name bind
+- 2.1.14 rsync socket test indentation
+- 2.1.19 apache2 socket test removed
+- 2.3.1.1 chronyd not run as root
+- 3.3.1.x, 3.3.2.x effective config tests added
+- 3.3.1.14, 3.3.1.15 router as visible skip
+- 5.1.4 skip-reason
+- 5.2.2 Defaults lists accepted, !use_pty fails
+- 5.3.3.1.5-5.3.3.1.7 exec greps the right option
+- 5.3.3.3.3 yescrypt
+- 5.3.3.4.2 unlock_time 0 or 900 and above
+- 5.3.3.4.3 root_unlock_time 60 and above
+- 5.4.1.5 interactive users, inactive days from var
+- 5.4.2.1, 5.4.2.2 root_ok and FAIL form
+- 5.4.3.1 commented nologin ignored
+- 6.1.2.5 rsyslog patterns anchored
+- 6.2.1.2, 6.2.1.3 every grub.cfg linux entry checked
+- 6.2.2.2, 6.2.2.4 auditd.conf values anchored
+- 6.2.3.2 grep -h, patterns anchored
+- 6.2.3.4, 6.2.3.10, 6.2.3.11, 6.2.3.21, 6.2.3.27-6.2.3.30 on-disk rule patterns anchored
+- 6.2.3.x auid uses min_int_uid
+- 6.2.4.3-6.2.4.7 find over log dir and /etc/audit
+- 6.2.4.4 log_group from active line
+- 6.2.4.8-6.2.4.10 typed file tests per audit tool
+- 6.3.2 AIDE cron or timer gate, meta inside gate
+- 6.3.3 aide.conf tool lines anchored
+- 7.1.13 package ownership and integrity review
+- 7.2.1 every account shadowed
+- 7.2.2 empty password pattern
+- 7.2.3 no temp files
+- 7.2.9 single interactive user dot file test
+- vars: min_int_uid, suse15cis_pass_inactive_lock_days, journald keepfree 500M/50M
+
 ## November 2026 - Initial
 
 - benchmark_version v3.0.0

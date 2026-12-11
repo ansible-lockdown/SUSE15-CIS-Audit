@@ -18,13 +18,13 @@ kernel-param:
 command:
   kernel_dmesg_restrict_conf:
     title: 1.5.4 | Ensure kernel.dmesg_restrict is configured | conf
-    exec: 'grep "kernel\.dmesg_restrict" /etc/sysctl.conf /etc/sysctl.d/* 2>/dev/null'
-    exit-status:
-      or:
-      - 0
-      - 2
+    exec: |
+      l_sysctl="$(readlink -e /usr/lib/systemd/systemd-sysctl || readlink -e /lib/systemd/systemd-sysctl)"
+      l_value="$({ "$l_sysctl" --cat-config 2>/dev/null; cat /etc/sysctl.conf 2>/dev/null; } | grep -Pi -- '^\h*-?kernel(\.|/)dmesg_restrict\h*=' | tail -n 1 | cut -d= -f2 | xargs)"
+      echo "kernel.dmesg_restrict=$l_value"
+    exit-status: 0
     stdout:
-    - '/\.conf:kernel\.dmesg_restrict\s*=\s*1/'
+    - '/^kernel\.dmesg_restrict=1$/'
     meta:
       server: 1
       workstation: 1

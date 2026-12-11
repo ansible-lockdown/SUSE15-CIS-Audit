@@ -19,6 +19,7 @@ package:
       - CM-7
     {{ end }}
     {{ if .Vars.suse15cis_telnet_mask }}
+      {{ if .Discovered.telnet_server_installed }}
 file:
   telnet_socket_masked:
     title: 2.1.16 | Ensure telnet server services are not in use | masked
@@ -35,6 +36,22 @@ file:
       - 2.1.16
       NIST800-53R5:
       - CM-7
+      {{ else }}
+package:
+  telnet_socket_masked:
+    title: 2.1.16 | Ensure telnet server services are not in use | masked, package not installed
+    skip: {{ .Vars.suse15cis_telnet_server }}
+    skip-reason: a telnet server is required, suse15cis_telnet_server is true
+    name: telnet-server
+    installed: false
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 2.1.16
+      NIST800-53R5:
+      - CM-7
+      {{ end }}
     {{ end }}
   {{ end }}
 {{ end }}

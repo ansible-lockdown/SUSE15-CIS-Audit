@@ -14,6 +14,20 @@ command:
       CIS_ID:
       - 6.2.1.2
       NIST800-53R5: NA
+  audit_grub_cfg_entries:
+    title: 6.2.1.2 | Ensure auditing for processes that start prior to auditd is enabled | grub.cfg entries
+    exec: |
+      awk '/^[[:space:]]*linux(efi)?[[:space:]]+[^[:space:]]*vmlinuz/ { n++; if ($0 !~ /[[:space:]]audit=1([[:space:]]|$)/) print "FAIL: audit=1 missing on " $2 } END { if (n > 0) print "linux_entries_found" }' /boot/grub2/grub.cfg
+    exit-status: 0
+    stdout:
+    - '/^linux_entries_found$/'
+    - '!/^FAIL:/'
+    meta:
+      server: 2
+      workstation: 2
+      CIS_ID:
+      - 6.2.1.2
+      NIST800-53R5: NA
   audit_running grub:
     title: 6.2.1.2 | Ensure auditing for processes that start prior to auditd is enabled | running
     exec: grep audit= /proc/cmdline

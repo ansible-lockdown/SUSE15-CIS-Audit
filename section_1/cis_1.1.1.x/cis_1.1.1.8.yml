@@ -17,9 +17,9 @@ command:
   blacklist_squashfs:
     title: 1.1.1.8 | Ensure squashfs kernel module is not available | blacklist
     exit-status: 0
-    exec: grep squashfs /etc/modprobe.d/*.conf
+    exec: modprobe --showconfig | grep -P -- '^blacklist\h+squashfs$'
     stdout:
-      - '/blacklist squashfs/'
+      - '/^blacklist\s+squashfs$/'
     meta:
       server: 2
       workstation: 2

@@ -10,6 +10,7 @@ command:
     stdout:
     - '/(?i)^(allow|deny)(users|groups)\s+\S+/'
     skip: {{ if or .Vars.suse15cis_sshd_allow_users .Vars.suse15cis_sshd_allow_groups .Vars.suse15cis_sshd_deny_users .Vars.suse15cis_sshd_deny_groups }}false{{ else }}true{{ end }}
+    skip-reason: no AllowUsers, AllowGroups, DenyUsers or DenyGroups value is set
     meta:
       server: 1
       workstation: 1

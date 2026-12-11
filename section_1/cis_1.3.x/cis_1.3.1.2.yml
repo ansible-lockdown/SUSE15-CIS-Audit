@@ -2,29 +2,30 @@
 
 {{ if .Vars.suse15cis_level_1 }}
   {{ if .Vars.suse15cis_rule_1_3_1_2 }}
-file:
+command:
   apparmor_boot_grub:
     title: 1.3.1.2 | Ensure AppArmor is enabled | running grub
-    path: /boot/grub2/grub.cfg
-    exists: true
-    contents:
-    - '/apparmor=1/'
-    - '/security=apparmor/'
-    - '!/apparmor=0/'
+    exec: |
+      awk '/^[[:space:]]*linux(efi)?[[:space:]]+[^[:space:]]*vmlinuz/ { n++; if ($0 !~ /[[:space:]]apparmor=1([[:space:]]|$)/) print "FAIL: apparmor=1 missing on " $2; if ($0 !~ /[[:space:]]security=apparmor([[:space:]]|$)/) print "FAIL: security=apparmor missing on " $2 } END { if (n > 0) print "linux_entries_found" }' /boot/grub2/grub.cfg
+    exit-status: 0
+    stdout:
+    - '/^linux_entries_found$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1
       CIS_ID:
       - 1.3.1.2
       NIST800-53R5: AC-3
+file:
   grub_app_armor:
     title: 1.3.1.2 | Ensure AppArmor is enabled | default grub
     exists: true
     path: /etc/default/grub
     contents:
-    - '/^GRUB_CMDLINE_LINUX.*apparmor=1/'
-    - '/^GRUB_CMDLINE_LINUX.*security=apparmor/'
-    - '!/apparmor=0/'
+    - '/^\s*GRUB_CMDLINE_LINUX="([^"#]*\s)?apparmor=1[\s"]/'
+    - '/^\s*GRUB_CMDLINE_LINUX="([^"#]*\s)?security=apparmor[\s"]/'
+    - '!/^\s*GRUB_CMDLINE_LINUX(_DEFAULT)?=.*\bapparmor=0\b/'
     meta:
       server: 1
       workstation: 1

@@ -8,7 +8,7 @@ command:
     exec: 'grep -Phs -- ''/usr/bin/kmod'' /etc/audit/rules.d/*.rules'
     exit-status: 0
     stdout:
-    - '/-a (always,exit|exit,always)( -F arch=b(32|64))?( -S all)? -F path=\/usr\/bin\/kmod -F perm=x -F auid>=1000 -F auid!=(unset|4294967295|-1) (-k |-F key=)kernel_modules/'
+    - '/-a (always,exit|exit,always)( -F arch=b(32|64))?( -S all)? -F path=\/usr\/bin\/kmod -F perm=x -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|4294967295|-1) (-k |-F key=)kernel_modules/'
     meta:
       server: 2
       workstation: 2
@@ -22,7 +22,7 @@ command:
     exec: 'auditctl -l | grep -P -- ''/usr/bin/kmod'''
     exit-status: 0
     stdout:
-    - '/-a always,exit( -F arch=b(32|64))? -S all -F path=\/usr\/bin\/kmod -F perm=x -F auid>=1000 -F auid!=(unset|4294967295|-1) -F key=kernel_modules/'
+    - '/-a always,exit( -F arch=b(32|64))? -S all -F path=\/usr\/bin\/kmod -F perm=x -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|4294967295|-1) -F key=kernel_modules/'
     meta:
       server: 2
       workstation: 2

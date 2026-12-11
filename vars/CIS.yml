@@ -23,6 +23,9 @@ run_heavy_tests: true
 #  True is BIOS based system else set to false
 suse15cis_legacy_boot: true
 
+# Lowest interactive UID (UID_MIN), the role passes the discovered value
+min_int_uid: 1000
+
 ##
 ## Rule-specific switches
 ##
@@ -727,6 +730,7 @@ suse15cis_pass_min_days: "1"
 suse15cis_force_user_mindays: false
 suse15cis_pass_warn_age: "7"
 suse15cis_force_user_warnage: false
+suse15cis_pass_inactive_lock_days: 45
 
 ##
 ## Section 6 Control Variables
@@ -790,7 +794,7 @@ suse15cis_syslog: journald
 suse15cis_journald_systemmaxuse: 10M
 ## Control 6.1.1.6 - Ensure journald log rotation is configured per site policy
 # Current variable configures the amount of disk space to keep free for other uses.
-suse15cis_journald_systemkeepfree: 100G
+suse15cis_journald_systemkeepfree: 500M
 ## Control 6.1.1.6 - Ensure journald log rotation is configured per site policy
 # This variable configures how much disk space the journal may use up at most.
 # Similar with 'suse15cis_journald_systemmaxuse', but related to runtime space.
@@ -798,7 +802,7 @@ suse15cis_journald_runtimemaxuse: 10M
 ## Control 6.1.1.6 - Ensure journald log rotation is configured per site policy
 # This variable configures the actual amount of disk space to keep free
 # Similar with 'suse15cis_journald_systemkeepfree', but related to runtime space.
-suse15cis_journald_runtimekeepfree: 100G
+suse15cis_journald_runtimekeepfree: 50M
 ## Control 6.1.1.6 - Ensure journald log rotation is configured per site policy
 # Current variable governs the settings for log retention(how long the log files will be kept).
 # Thus, it specifies the maximum time to store entries in a single journal

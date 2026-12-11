@@ -16,5 +16,24 @@ kernel-param:
       - 3.3.2.5
       NIST800-53R5:
       - CM-6
+command:
+  net_ipv6_conf_all_accept_source_route_conf:
+    title: 3.3.2.5 | Ensure net.ipv6.conf.all.accept_source_route is configured | conf
+    skip: {{ or .Vars.suse15cis_is_router (not .Vars.suse15cis_ipv6_required) }}
+    skip-reason: {{ if .Vars.suse15cis_is_router }}this host is a router, suse15cis_is_router is true{{ else }}IPv6 is not required, suse15cis_ipv6_required is false{{ end }}
+    exec: |
+      l_sysctl="$(readlink -e /usr/lib/systemd/systemd-sysctl || readlink -e /lib/systemd/systemd-sysctl)"
+      l_value="$({ "$l_sysctl" --cat-config 2>/dev/null; cat /etc/sysctl.conf 2>/dev/null; } | grep -Pi -- '^\h*-?net(\.|/)ipv6(\.|/)conf(\.|/)all(\.|/)accept_source_route\h*=' | tail -n 1 | cut -d= -f2 | xargs)"
+      echo "net.ipv6.conf.all.accept_source_route=$l_value"
+    exit-status: 0
+    stdout:
+    - '/^net\.ipv6\.conf\.all\.accept_source_route=0$/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 3.3.2.5
+      NIST800-53R5:
+      - CM-6
   {{ end }}
 {{ end }}
