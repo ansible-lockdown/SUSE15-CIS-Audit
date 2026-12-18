@@ -49,6 +49,10 @@
 - 7.2.3 no temp files
 - 7.2.9 single interactive user dot file test
 - vars: min_int_uid, suse15cis_pass_inactive_lock_days, journald keepfree 500M/50M
+- 1.6.2 crypto policy applied, update-crypto-policies --check
+- 1.6.6, 1.6.7 effective ssh cipher value, global policy form included
+- 5.4.1.1-5.4.1.3 login.defs checked against the benchmark range
+- 6.2.1.4 no task,never rule suppressing syscall auditing
 
 ## November 2026 - Initial
 
