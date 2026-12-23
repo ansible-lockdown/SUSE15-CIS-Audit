@@ -640,7 +640,8 @@ suse15cis_sshd_weak_kex:
 # This variable specifies a list of message authentication code algorithms (MACs) that are allowed for verifying
 # the integrity of data exchanged.
 suse15cis_sshd_weak_macs:
-  - hmac-md5,hmac-md5-96
+  - hmac-md5
+  - hmac-md5-96
   - hmac-ripemd160
   - hmac-sha1-96
   - umac-64@openssh.com
@@ -649,6 +650,7 @@ suse15cis_sshd_weak_macs:
   - hmac-ripemd160-etm@openssh.com
   - hmac-sha1-96-etm@openssh.com
   - umac-64-etm@openssh.com
+  - umac-128-etm@openssh.com
 
 # sshd config file the role writes the 5.1.x settings to
 suse15cis_sshd_config_file: /etc/ssh/sshd_config
