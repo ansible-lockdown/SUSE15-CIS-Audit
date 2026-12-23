@@ -3,11 +3,15 @@
 {{ if .Vars.suse15cis_level_1 }}
   {{ if .Vars.suse15cis_rule_4_2_3 }}
 command:
-  firewall_loopback_manual:
-    title: 4.2.3 | Ensure firewalld loopback traffic is configured | Manual Check Required
-    exec: echo "Manual check - confirm the loopback interface is trusted and that traffic to 127.0.0.1 and ::1 from other interfaces is dropped"
+  firewall_loopback_drop:
+    title: 4.2.3 | Ensure firewalld loopback traffic is configured
+    exec: |
+      firewall-cmd --zone="{{ .Vars.suse15cis_default_zone }}" --list-rich-rules || exit 1
+      grep -Eqs '^[[:space:]]*0[[:space:]]*$' /sys/module/ipv6/parameters/disable || echo 'ipv6 disabled'
     exit-status: 0
-    stdout: []
+    stdout:
+    - '/(?i)^rule family="ipv4" source address="127\.0\.0\.1" destination not address="127\.0\.0\.1" drop$/'
+    - '/(?i)^(ipv6 disabled|rule family="ipv6" source address="::1" destination not address="::1" drop)$/'
     meta:
       server: 1
       workstation: 1

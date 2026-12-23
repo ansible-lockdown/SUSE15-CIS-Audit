@@ -4,10 +4,11 @@
   {{ if .Vars.suse15cis_rule_4_2_4 }}
 command:
   firewall_default_zone:
-    title: 4.2.4 | Ensure default zone is set | Manual Check Required
-    exec: echo "Manual check - review 'firewall-cmd --get-default-zone' and confirm it matches site policy"
+    title: 4.2.4 | Ensure default zone is set
+    exec: firewall-cmd --get-default-zone
     exit-status: 0
-    stdout: []
+    stdout:
+    - '/^{{ .Vars.suse15cis_default_zone }}$/'
     meta:
       server: 1
       workstation: 1

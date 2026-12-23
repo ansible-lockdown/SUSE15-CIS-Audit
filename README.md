@@ -1,4 +1,4 @@
-# SUSE 15 Goss config
+# SUSE 15 Syver config
 
 ## Overview
 
@@ -19,8 +19,7 @@ Please refer to the file for all options and their meanings
 The listed variable for every control/benchmark can be turned on/off per section.
 
 - Other controls
-  - enable_selinux
-  - run_heavy_tasks
+  - run_heavy_tests
 
 - Bespoke options
 
@@ -35,7 +34,7 @@ root privileges
 
 If running as part of the ansible playbook, this will pull in the relevant branch for the version of benchmark you are remediating.
 
-- e.g. v1.0.0 will pull in branch benchmark-v1.0.0
+- e.g. v2.0.1 will pull in branch benchmark_v2.0.1
 
 Devel is normally the latest benchmark version, so it may be different from the version of benchmark you wish to test.
 Details will show in the README as part of the remediation as to the benchmark for the version it is written for.

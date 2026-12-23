@@ -73,6 +73,15 @@
 - 2.1.1-2.1.20 masked services pass when the package is not installed
 - 2.1.14 rsync socket test indentation
 - 6.3.3.1, 6.3.3.3-6.3.3.19 on-disk rule patterns anchored
+- 1.6.2 crypto policy applied, update-crypto-policies --check
+- 1.6.6, 1.6.7 effective ssh cipher value, global and openssh scopes included
+- 4.2.3 loopback rich rules checked
+- 4.2.4 default zone checked
+- 5.1.4, 5.1.6 fail when sshd -T returns no value, exact algorithm match
+- 5.1.6 umac-128-etm added to the weak MAC list
+- 5.4.1.1-5.4.1.3 login.defs checked against the benchmark range
+- 6.3.1.4 no task,never rule suppressing syscall auditing
+- README variables corrected
 
 ## November 2026 - audit test fixes
 
