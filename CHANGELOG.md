@@ -4,6 +4,7 @@
 
 ## December 2026 - QA fixes
 
+- 6.3.4.2, 6.3.4.3, 6.3.4.4 fail when auditd.conf or its log directory is missing
 - run_audit.sh defaults AUDIT_BIN to syver
 - README requirements name syver
 - 1.1.1.x deny-list tests read modprobe --showconfig, anchored

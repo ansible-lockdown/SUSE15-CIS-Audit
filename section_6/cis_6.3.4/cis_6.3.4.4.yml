@@ -18,7 +18,7 @@ command:
       - NA
   audit_logfile_group:
     title: 6.3.4.4 | Ensure audit log files group owner is configured | files
-    exec: l_dir="$(dirname "$(awk -F= '/^[[:space:]]*log_file[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2}' /etc/audit/auditd.conf)")"; find "$l_dir" -maxdepth 1 -type f ! -group root ! -group audit -printf '%p %g\n'
+    exec: l_log="$(awk -F= '/^[[:space:]]*log_file[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2}' /etc/audit/auditd.conf)"; l_dir="$(dirname "$l_log")"; if [ -z "$l_log" ] || [ ! -d "$l_dir" ]; then echo "no audit log directory from /etc/audit/auditd.conf"; exit 1; fi; find "$l_dir" -maxdepth 1 -type f ! -group root ! -group audit -printf '%p %g\n'
     exit-status: 0
     stdout:
     - '!/./'

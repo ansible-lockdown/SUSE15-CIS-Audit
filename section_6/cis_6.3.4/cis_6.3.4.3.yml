@@ -5,7 +5,7 @@
 command:
   audit_logfile_owner:
     title: 6.3.4.3 | Ensure audit log files owner is configured
-    exec: l_dir="$(dirname "$(awk -F= '/^[[:space:]]*log_file[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2}' /etc/audit/auditd.conf)")"; find "$l_dir" -maxdepth 1 -type f ! -user root -printf '%p %u\n'
+    exec: l_log="$(awk -F= '/^[[:space:]]*log_file[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2}' /etc/audit/auditd.conf)"; l_dir="$(dirname "$l_log")"; if [ -z "$l_log" ] || [ ! -d "$l_dir" ]; then echo "no audit log directory from /etc/audit/auditd.conf"; exit 1; fi; find "$l_dir" -maxdepth 1 -type f ! -user root -printf '%p %u\n'
     exit-status: 0
     stdout:
     - '!/./'
