@@ -4,6 +4,12 @@
 
 ## December 2026 - QA fixes
 
+- 1.6.6, 1.6.7 cipher@openssh scope read
+- 5.2.7 /etc/pam.d/su-l checked, members read from suse15cis_sugroup_members
+- 6.2.4.2-6.2.4.4 fail when auditd.conf or its log directory is missing
+- 7.1.11, 7.1.12 docker storage skipped
+- 7.1.12 subuid and subgid ranges skipped
+- README recommends syver 0.23.0 or later (security fix)
 - syver v0.22.0 compatible
 - 1.1.1.1-1.1.1.9 exact blacklist match from modprobe --showconfig
 - 1.1.1.10 manual check
