@@ -678,6 +678,10 @@ suse15cis_sudoers_exclude_nopasswd_list: []
 # one to specify a user group that is allowed to use the "su" command.
 # CIS requires that such a group be created (named according to site policy) and be kept empty.
 suse15cis_sugroup: nosugroup
+# Accounts that must keep su access (e.g. a password reconciliation account) are listed here and become
+# the only members of suse15cis_sugroup. Any member set here is an exception to the benchmark and needs a
+# documented site reason. Must be a list. Default empty, as CIS requires.
+suse15cis_sugroup_members: []
 
 # 5.3.2.x.x - Pam Settings
 # Ability to use pam-config tool to set pam settings

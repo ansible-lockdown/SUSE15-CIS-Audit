@@ -5,7 +5,7 @@
 command:
   umask_profile_scripts:
     title: 5.4.3.3 | Ensure default user umask is configured
-    exec: 'grep -i "^\s*umask" /etc/profile /etc/profile.d/*.sh /etc/login.defs /etc/default/login /etc/pam.d/postlogin 2>&1 | grep -i umask | cut -d ":" -f1,2'
+    exec: 'grep -i "^\s*umask" /etc/profile /etc/bashrc /etc/bash.bashrc /etc/profile.d/*.sh /etc/login.defs /etc/default/login /etc/pam.d/postlogin 2>&1 | grep -i umask | cut -d ":" -f1,2'
     exit-status: 0
     stdout:
     - '/(?i)^[^:]+:\s*umask\s+0?[0-7][2-7]7\b/'
