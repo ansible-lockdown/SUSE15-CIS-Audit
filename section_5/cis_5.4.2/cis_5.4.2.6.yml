@@ -13,7 +13,9 @@ command:
       - 1
       - 2
     stdout:
-    - '/.*:umask 00(2|7)7/'
+    - '/(?i)^[^:]+:\s*umask\s+(0?[0-7][2-7]7|u=[rwx]{0,3},g=[rx]{0,2},o=)(\s|#|;|$)/'
+    - '!/(?i)^[^:]+:\s*umask\s+0?[0-7]([01][0-7]|[0-7][0-6])\b/'
+    - '!/(?i)^[^:]+:\s*umask\s+\S*(g=[rx]*w|o=[rwx])/'
     meta:
       server: 1
       workstation: 1

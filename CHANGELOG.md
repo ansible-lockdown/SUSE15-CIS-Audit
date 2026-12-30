@@ -4,7 +4,14 @@
 
 ## December 2026 - QA fixes
 
+- 6.3.4.2, 6.3.4.3, 6.3.4.4 fail when auditd.conf or its log directory is missing
+- 5.2.7 /etc/pam.d/su-l checked, members read from suse15cis_sugroup_members
+- 5.4.2.6 any umask 027 or stricter passes, weak value in either file fails
+- 5.4.3.3 bashrc and bash.bashrc checked
+- 7.1.11, 7.1.12 docker storage skipped
+- 7.1.12 subuid and subgid ranges skipped
 - run_audit.sh defaults AUDIT_BIN to syver
+- README recommends syver 0.23.0 or later (security fix)
 - README requirements name syver
 - 1.1.1.x deny-list tests read modprobe --showconfig, anchored
 - 1.1.1.9 manual review check, no bare modprobe -n -v
