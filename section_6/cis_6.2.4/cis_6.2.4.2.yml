@@ -5,7 +5,7 @@
 command:
   audit_logfile_perms:
     title: 6.2.4.2 | Ensure audit log files mode is configured
-    exec: l_dir="$(dirname "$(awk -F= '/^[[:space:]]*log_file[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2}' /etc/audit/auditd.conf)")"; find "$l_dir" -maxdepth 1 -type f -perm /0137 -printf '%p %m\n'
+    exec: l_log="$(awk -F= '/^[[:space:]]*log_file[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2}' /etc/audit/auditd.conf)"; l_dir="$(dirname "$l_log")"; if [ -z "$l_log" ] || [ ! -d "$l_dir" ]; then echo "no audit log directory from /etc/audit/auditd.conf"; exit 1; fi; find "$l_dir" -maxdepth 1 -type f -perm /0137 -printf '%p %m\n'
     exit-status: 0
     stdout:
     - '!/./'
